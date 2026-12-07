@@ -1,14 +1,21 @@
 const videos=[
-{title:"Як створити неймовірний світ у Minecraft",channel:"Vanilin Studio",views:"Демо · 12 хв",duration:"12:08",art:"⛏️",color:"linear-gradient(135deg,#31543b,#8ab36b)"},
-{title:"Технології, які змінять наше майбутнє",channel:"Tech Space",views:"Демо · 8 хв",duration:"08:42",art:"✧",color:"linear-gradient(135deg,#243d69,#779de0)"},
-{title:"Затишна музика для творчості",channel:"Soft Mood",views:"Демо · 1 год",duration:"1:02:15",art:"♫",color:"linear-gradient(135deg,#654a72,#d49bbd)"},
-{title:"Будуємо величезну базу з нуля",channel:"Craft World",views:"Демо · 18 хв",duration:"18:31",art:"🏰",color:"linear-gradient(135deg,#79542e,#d9a95d)"},
-{title:"Космос ближче, ніж здається",channel:"Orbit",views:"Демо · 10 хв",duration:"10:16",art:"🪐",color:"linear-gradient(135deg,#24243e,#7468bb)"},
-{title:"Маленькі ідеї — великі проєкти",channel:"Create Lab",views:"Демо · 6 хв",duration:"06:54",art:"💡",color:"linear-gradient(135deg,#315b60,#77c5bb)"}
+{id:"AdOIDBPhGoo",title:"Я Прожив 2000 Днів у Minecraft Hardcore!",channel:"Теоо",views:"YouTube · Українською",duration:"",art:"⛏️",color:"#31543b"},
+{id:"ZNXd6pvXPw4",title:"Я Пройшов Minecraft за Книгою від Mojang!",channel:"Теоо",views:"YouTube · Українською",duration:"",art:"📘",color:"#243d69"},
+{id:"otOU_R-PCjE",title:"Легенда повертається — нове виживання Minecraft",channel:"BLEACK",views:"YouTube · Українською",duration:"",art:"🏕️",color:"#79542e"},
+{id:"IYXG2v4vXI0",title:"10-годинний Minecraft геймплей з модами",channel:"Dauross",views:"YouTube · Українською",duration:"",art:"🧱",color:"#654a72"}
 ];
-const card=v=>`<article class="video"><div class="thumb" style="--art:${v.color}"><span class="source">✦ VANILIN TV</span><span>${v.art}</span><span class="duration">${v.duration}</span></div><div class="meta"><div class="channel">${v.channel[0]}</div><div><h3>${v.title}</h3><p>${v.channel}<br>${v.views}</p></div></div></article>`;
-document.querySelector("#videoGrid").innerHTML=videos.slice(0,3).map(card).join("");
-document.querySelector("#exploreGrid").innerHTML=videos.map(card).join("");
+const card=v=>`<article class="video" data-video-id="${v.id}"><button class="video-open" type="button" aria-label="Дивитися: ${v.title}"><div class="thumb"><img class="youtube-thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="source">▶ YOUTUBE</span><span class="play-overlay">▶</span></div><div class="meta"><div class="channel">${v.channel[0]}</div><div><h3>${v.title}</h3><p>${v.channel}<br>${v.views}</p></div></div></button></article>`;
+function renderVideoGrids(){
+ const saved=JSON.parse(localStorage.getItem("vanilin-tv-onboarding")||"null");
+ const enabled=!saved||saved.youtube!=="no";
+ const frequency=saved?.frequency||"Іноді";
+ const count={"Рідко":1,"Іноді":2,"Часто":3,"Максимально":videos.length}[frequency]||2;
+ const selected=enabled?videos.slice(0,count):[];
+ const empty='<div class="empty"><h2>YouTube вимкнено</h2><p>У налаштуваннях першого запуску ти вибрав не показувати відео з YouTube.</p></div>';
+ document.querySelector("#videoGrid").innerHTML=selected.slice(0,3).map(card).join("")||empty;
+ document.querySelector("#exploreGrid").innerHTML=selected.map(card).join("")||empty;
+}
+renderVideoGrids();
 const pages=["home","explore","subscriptions","ai","create","history","saved","channel","settings","msg"];
 function showPage(name){if(!pages.includes(name))return;if(!canOpenPage(name)){openAuth("login-required");return;}document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelector("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
@@ -18,8 +25,8 @@ const modal=document.querySelector("#welcome");let yt="yes",freq="Іноді";
 if(localStorage.getItem("vanilin-tv-onboarding"))modal.classList.add("hidden");
 document.querySelectorAll("[data-yt]").forEach(b=>b.addEventListener("click",()=>{yt=b.dataset.yt;document.querySelectorAll("[data-yt]").forEach(x=>x.classList.toggle("chosen",x===b));document.querySelector("#freq").style.opacity=yt==="yes"?"1":".35";document.querySelectorAll("[data-freq]").forEach(x=>x.disabled=yt==="no")}));
 document.querySelectorAll("[data-freq]").forEach(b=>b.addEventListener("click",()=>{freq=b.dataset.freq;document.querySelectorAll("[data-freq]").forEach(x=>x.classList.toggle("chosen",x===b))}));
-document.querySelector("#start").addEventListener("click",()=>{localStorage.setItem("vanilin-tv-onboarding",JSON.stringify({youtube:yt,frequency:freq}));modal.classList.add("hidden")});
-document.querySelector("#search").addEventListener("keydown",e=>{if(e.key==="Enter"){showPage("explore");const q=e.target.value.toLowerCase();document.querySelectorAll("#exploreGrid .video").forEach((el,i)=>el.style.display=videos[i].title.toLowerCase().includes(q)||videos[i].channel.toLowerCase().includes(q)?"":"none")}});
+document.querySelector("#start").addEventListener("click",()=>{localStorage.setItem("vanilin-tv-onboarding",JSON.stringify({youtube:yt,frequency:freq}));renderVideoGrids();modal.classList.add("hidden")});
+document.querySelector("#search").addEventListener("keydown",e=>{if(e.key==="Enter"){showPage("explore");const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#exploreGrid .video").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?"":"none")}});
 document.querySelector("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=document.querySelector("#chatInput"),v=input.value.trim();if(!v)return;const p=document.createElement("p");p.className="bubble";p.textContent="Ідею отримано! Це демо-режим. Після підключення Vanilin Chat тут з'являться справжні відповіді та допомога зі сценарієм.";document.querySelector("#messages").append(p);input.value=""});
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")}));
 
@@ -113,8 +120,17 @@ const idNav=document.querySelector('[data-page="settings"]');
 if(idNav){const idCard=document.createElement("div");idCard.className="settings-card";idCard.innerHTML='<h3>Vanilin ID</h3><p id="vanilinIdValue" class="auth-copy">Твій унікальний ідентифікатор для сервісів Vanilin.</p><button class="primary" id="manageVanilinId">Створити Vanilin ID</button>';document.querySelector("#settings-account").appendChild(idCard);const idBtn=document.querySelector("#manageVanilinId");function refreshId(){idCard.querySelector("#vanilinIdValue").textContent=account&&account.vanilinId?"Твій Vanilin ID: "+account.vanilinId:"Без Vanilin ID не працюватимуть Vanilin Chat і завантаження відео.";idBtn.textContent=account&&account.vanilinId?"Оновити не можна · ID закріплений":"Створити Vanilin ID";idBtn.disabled=!!(account&&account.vanilinId)}refreshId();idBtn.addEventListener("click",()=>{if(!account){openAuth();return}account.vanilinId="VAN-"+Math.random().toString(36).slice(2,8).toUpperCase();saveAccount();refreshId();alert("Твій Vanilin ID: "+account.vanilinId)})}
 
 // Demo player opens on video card click; guests can watch only this area.
-document.querySelectorAll(".videos").forEach(grid=>grid.addEventListener("click",e=>{const el=e.target.closest(".video");if(!el)return;const title=el.querySelector("h3")?.textContent||"Перегляд відео";document.querySelector("#playerTitle").textContent=title;document.querySelector("#playerModal").classList.add("show")}));
-document.querySelector("#closePlayer").addEventListener("click",()=>document.querySelector("#playerModal").classList.remove("show"));
+document.querySelectorAll(".videos").forEach(grid=>grid.addEventListener("click",e=>{
+ const el=e.target.closest(".video[data-video-id]");if(!el)return;
+ const video=videos.find(v=>v.id===el.dataset.videoId);if(!video)return;
+ document.querySelector("#playerTitle").textContent=video.title;
+ document.querySelector("#youtubePlayer").src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1&rel=0";
+ document.querySelector("#playerYoutubeLink").href="https://www.youtube.com/watch?v="+video.id;
+ document.querySelector("#playerModal").classList.add("show");
+}));
+function closeVideoPlayer(){document.querySelector("#playerModal").classList.remove("show");document.querySelector("#youtubePlayer").src="";}
+document.querySelector("#closePlayer").addEventListener("click",closeVideoPlayer);
+document.querySelector("#playerModal").addEventListener("click",e=>{if(e.target.id==="playerModal")closeVideoPlayer()});
 
 // Vanilin MSG local prototype. Real delivery requires server-side accounts and messaging.
 let friends=JSON.parse(localStorage.getItem("vanilin-tv-friends")||"[]"),requests=JSON.parse(localStorage.getItem("vanilin-tv-requests")||"[]"),threads=JSON.parse(localStorage.getItem("vanilin-tv-msgs")||"{}"),activeFriend=null;
