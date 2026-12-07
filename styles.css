@@ -37,3 +37,36 @@
 .short-card a:hover{text-decoration:underline}
 @media(max-width:1050px){.shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.short-art{height:210px}}
 @media(max-width:500px){.shorts-grid{gap:10px}.short-card{padding:8px}.short-art{height:180px;font-size:52px}.short-card h3{font-size:12px}.short-card p{font-size:10px}}
+
+/* Sidebar scrolling, desktop collapse and compact mobile navigation */
+.sidebar{overflow:hidden}
+.sidebar nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#454a53 transparent;padding-right:4px}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-thumb{background:#454a53;border-radius:8px}
+.sidebar .drive{flex:none;margin-top:12px}
+.menu{display:grid;place-items:center;width:38px;height:38px;flex:none;border:0;background:#24262d;color:white;border-radius:8px;font-size:19px;cursor:pointer}
+.sidebar .nav{white-space:nowrap;display:flex;align-items:center;gap:13px;min-height:42px}
+.nav-icon{display:inline-grid;place-items:center;width:22px;flex:none;font-size:17px}
+.nav-label{overflow:hidden;text-overflow:ellipsis}
+body.sidebar-collapsed .sidebar{width:76px;padding:22px 10px}
+body.sidebar-collapsed main{margin-left:76px}
+body.sidebar-collapsed .sidebar .brand{font-size:0;gap:0;margin:0 auto 32px}
+body.sidebar-collapsed .sidebar .brand .mark{font-size:21px}
+body.sidebar-collapsed .sidebar .nav{justify-content:center;padding:11px 5px}
+body.sidebar-collapsed .sidebar .nav-label,
+body.sidebar-collapsed .sidebar nav p,
+body.sidebar-collapsed .sidebar .drive{display:none}
+body.sidebar-collapsed .sidebar .nav-icon{width:auto;font-size:19px}
+.mobile-bottom-nav{display:none}
+@media(max-width:700px){
+  body.sidebar-collapsed main{margin:0}
+  .mobile-bottom-nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;height:62px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#17191ef5;border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+  .mobile-tab{display:grid;place-items:center;flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:#9da2ad;font-size:21px;cursor:pointer}
+  .mobile-tab.active{color:var(--lime);background:#baf47712}
+  main{padding-bottom:76px}
+  .sidebar{overflow-y:auto;overscroll-behavior:contain}
+  .sidebar nav{overflow:visible;flex:none}
+  .sidebar .drive{margin-top:18px}
+  body.sidebar-collapsed .sidebar{width:245px;padding:25px 16px}
+  body.sidebar-collapsed main{margin:0}
+}
