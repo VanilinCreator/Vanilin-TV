@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><meta name="description" content="Vanilin TV — відео, автори та творчість в одному місці.">
+<title>Vanilin TV</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#"><span class="mark">V</span>Vanilin<span class="lime">TV</span></a>
+<nav><button class="nav active" data-page="home">⌂　Головна</button><button class="nav" data-page="explore">◈　Огляд</button><button class="nav" data-page="subscriptions">▤　Підписки</button><p>ТВОРЧІСТЬ</p><button class="nav" data-page="ai">✦　Vanilin AI</button><button class="nav" data-page="create">＋　Створити</button><p>БІБЛІОТЕКА</p><button class="nav" data-page="history">◷　Історія</button><button class="nav" data-page="saved">♡　Збережене</button></nav>
+<div class="drive"><b>Vanilin Drive</b><small>Підключення буде пізніше</small></div>
+</aside>
+<main>
+<header><button id="menu" class="menu">☰</button><a class="mobile-brand">Vanilin<span class="lime">TV</span></a><input id="search" placeholder="Пошук відео та авторів…"><span class="avatar">Г</span></header>
+<section class="page active" id="home">
+<div class="intro"><div><small>ТВОЯ ВІДЕОПЛАТФОРМА</small><h1>Відкривай. Дивись. <em>Створюй.</em></h1><p>Твій простір для відео та нових ідей.</p></div><button class="primary" data-go="ai">✦ Спробувати Vanilin AI</button></div>
+<div class="hero"><small>VANILIN ORIGINALS · ДЕМО</small><h2>Тут починаються<br>великі історії.</h2><p>Досліджуй відео, знаходь натхнення та створюй власний контент разом із Vanilin.</p><button class="light" data-go="explore">Дослідити платформу →</button></div>
+<div class="section-title"><div><small>ПІДБІРКА</small><h2>Рекомендовано</h2></div><button class="link" data-go="explore">Усі відео →</button></div><div class="videos" id="videoGrid"></div>
+<div class="ai-banner"><div><h3>Не знаєш, яке відео створити?</h3><p>Vanilin AI допоможе придумати концепцію та сценарій.</p></div><button class="primary" data-go="ai">Поговорити з AI →</button></div>
+</section>
+<section class="page" id="explore"><small>ЗНАЙДИ СВОЄ</small><h1>Огляд</h1><p>Відкривай нові теми та авторів.</p><div class="filters"><button class="selected">Для тебе</button><button>Ігри</button><button>Технології</button><button>Освіта</button></div><div class="videos" id="exploreGrid"></div></section>
+<section class="page" id="subscriptions"><small>ТВОЇ АВТОРИ</small><h1>Підписки</h1><div class="empty"><h2>Тут поки тихо</h2><p>Нові відео каналів, на які ти підпишешся, з'являтимуться тут.</p></div></section>
+<section class="page" id="ai"><small>ТВОРЧИЙ ПОМІЧНИК</small><h1>Vanilin <em>AI</em></h1><p>Ідеї, сценарії та майбутня генерація відео.</p><div class="chat"><div id="messages"><p class="bubble">Привіт! Я Vanilin AI. Це демонстраційний інтерфейс. Згодом підключимо справжній Vanilin Chat. Яке відео хочеш створити?</p></div><form id="chatForm"><input id="chatInput" placeholder="Напиши свою ідею…"><button>↑</button></form><small>Демо-режим · Vanilin Chat буде підключено пізніше</small></div></section>
+<section class="page" id="create"><small>ТВІЙ КОНТЕНТ</small><h1>Створити відео</h1><div class="empty"><h2>Твоя наступна публікація</h2><p>Завантаження відео, обкладинки та опису стане доступним після інтеграції з Vanilin Drive.</p><button disabled>Незабаром</button></div></section>
+<section class="page" id="history"><small>ПОВЕРТАЙСЯ ДО ПЕРЕГЛЯДУ</small><h1>Історія</h1><div class="empty">Історія переглядів поки порожня.</div></section>
+<section class="page" id="saved"><small>ТВОЇ УЛЮБЛЕНІ</small><h1>Збережене</h1><div class="empty">Тут будуть збережені відео.</div></section>
+<footer>© 2026 Vanilin TV <span>Рання демонстраційна версія</span></footer>
+</main>
+<div class="modal" id="welcome"><div class="dialog"><div class="brand"><span class="mark">V</span>Vanilin<span class="lime">TV</span></div><small>ПЕРШИЙ ЗАПУСК</small><h2>Ласкаво просимо<br>до Vanilin TV</h2><p>Показувати відео з YouTube у твоїй стрічці?</p><div class="choices"><button class="choice chosen" data-yt="yes">Так, показувати</button><button class="choice" data-yt="no">Ні, дякую</button></div><div id="freq"><p>Як часто показувати YouTube?</p><div class="choices four"><button class="choice" data-freq="Рідко">Рідко</button><button class="choice chosen" data-freq="Іноді">Іноді</button><button class="choice" data-freq="Часто">Часто</button><button class="choice" data-freq="Максимально">Максимально</button></div></div><button id="start" class="primary full">Почати перегляд →</button><small class="note">Налаштування можна буде змінити пізніше. YouTube ще не підключено.</small></div></div>
+<script src="app.js"></script>
+</body></html>
