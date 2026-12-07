@@ -70,3 +70,21 @@ body.sidebar-collapsed .sidebar .nav-icon{width:auto;font-size:19px}
   body.sidebar-collapsed .sidebar{width:245px;padding:25px 16px}
   body.sidebar-collapsed main{margin:0}
 }
+
+/* Mobile more button opens the complete desktop navigation drawer */
+.mobile-more span{font-size:17px;letter-spacing:2px;font-weight:900;transform:translateY(-3px)}
+.mobile-drawer-backdrop{display:none}
+@media(max-width:700px){
+ .mobile-drawer-backdrop{display:block;position:fixed;inset:0;background:#0009;z-index:9;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+ body.mobile-drawer-open .mobile-drawer-backdrop{opacity:1;visibility:visible}
+ body.mobile-drawer-open .sidebar{z-index:10;transform:translateX(0);width:min(300px,84vw);height:100dvh;overflow-y:auto;box-shadow:20px 0 55px #0009}
+ body.mobile-drawer-open .sidebar nav{overflow:visible;flex:none}
+ body.mobile-drawer-open .sidebar .drive{display:block;margin-top:18px}
+ body.mobile-drawer-open .sidebar .nav-label{display:inline}
+ body.mobile-drawer-open .sidebar nav p{display:block}
+ body.mobile-drawer-open .sidebar .nav{justify-content:flex-start;padding:12px;gap:13px}
+ body.mobile-drawer-open .sidebar .brand{font-size:20px;gap:9px;margin:0 8px 30px}
+ body.mobile-drawer-open .sidebar .brand .mark{font-size:21px}
+ body.mobile-drawer-open .sidebar .nav-icon{width:22px;font-size:17px}
+ body.mobile-drawer-open .mobile-more{color:var(--lime);background:#baf47712}
+}
