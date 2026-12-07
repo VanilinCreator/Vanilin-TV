@@ -17,10 +17,11 @@ function renderVideoGrids(){
 }
 renderVideoGrids();
 const pages=["home","explore","shorts","subscriptions","ai","create","history","saved","channel","settings","msg"];
-function showPage(name){if(!pages.includes(name))return;if(!canOpenPage(name)){openAuth("login-required");return;}document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelector("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(name){if(!pages.includes(name))return;if(!canOpenPage(name)){openAuth("login-required");return;}document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".nav,.mobile-tab").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(window.matchMedia("(max-width:700px)").matches)document.querySelector("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav").forEach(b=>{const raw=b.textContent.trim();const icon=raw.charAt(0);const label=raw.slice(1).trim();b.innerHTML=`<span class="nav-icon" aria-hidden="true">${icon}</span><span class="nav-label">${label}</span>`;});
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-document.querySelector("#menu").addEventListener("click",()=>document.querySelector("#sidebar").classList.toggle("open"));
+document.querySelector("#menu").addEventListener("click",()=>{const sidebar=document.querySelector("#sidebar");if(window.matchMedia("(max-width:700px)").matches){sidebar.classList.toggle("open")}else{document.body.classList.toggle("sidebar-collapsed")}});
 const modal=document.querySelector("#welcome");let yt="yes",freq="Іноді";
 if(localStorage.getItem("vanilin-tv-onboarding"))modal.classList.add("hidden");
 document.querySelectorAll("[data-yt]").forEach(b=>b.addEventListener("click",()=>{yt=b.dataset.yt;document.querySelectorAll("[data-yt]").forEach(x=>x.classList.toggle("chosen",x===b));document.querySelector("#freq").style.opacity=yt==="yes"?"1":".35";document.querySelectorAll("[data-freq]").forEach(x=>x.disabled=yt==="no")}));
