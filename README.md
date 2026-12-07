@@ -23,3 +23,10 @@ Then visit `http://localhost:8000`.
 - YouTube: optional embedded videos with source labels and user-controlled feed frequency
 
 These integrations are planned and are not active in this prototype.
+
+
+## Interface update
+
+The frontend now includes a channel page (editable demo profile, video/subscriber/view counters) and settings sections for account, appearance, playback, notifications, privacy, and language. These preferences are stored locally in the browser for this prototype.
+
+The counters and profile are demo/local data. Real channel analytics, authentication, subscriptions, and server-synced settings require the backend integration.
