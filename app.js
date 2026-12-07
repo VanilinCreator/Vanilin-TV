@@ -27,7 +27,7 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 // Channel profile demo data and local editing.
 const channelDefaults={name:"Мій канал",handle:"@mychannel",description:"Додай опис, щоб глядачі могли дізнатися більше про твій канал."};
 let channelData={...channelDefaults,...JSON.parse(localStorage.getItem("vanilin-tv-channel")||"{}")};
-function renderChannel(){document.querySelector("#channelName").textContent=channelData.name;document.querySelector("#channelHandle").textContent=channelData.handle+" · Канал Vanilin TV";document.querySelector("#channelDescription").textContent=channelData.description;document.querySelector("#editName").value=channelData.name;document.querySelector("#editHandle").value=channelData.handle;document.querySelector("#editDescription").value=channelData.description}
+function renderChannel(){document.querySelector("#channelName").textContent=channelData.name;const avatarEl=document.querySelector(".channel-avatar");if(avatarEl)avatarEl.innerHTML=channelData.avatar?'<img alt="Аватар каналу" src="'+channelData.avatar+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':"Г";document.querySelector("#channelHandle").textContent=channelData.handle+" · Канал Vanilin TV";document.querySelector("#channelDescription").textContent=channelData.description;document.querySelector("#editName").value=channelData.name;document.querySelector("#editHandle").value=channelData.handle;document.querySelector("#editDescription").value=channelData.description}
 renderChannel();
 const editModal=document.querySelector("#editModal");
 document.querySelector("#editChannel").addEventListener("click",()=>editModal.classList.add("show"));
@@ -61,7 +61,7 @@ const authModal=document.querySelector("#authModal"),authStep=document.querySele
 let account=JSON.parse(localStorage.getItem("vanilin-tv-account")||"null");
 let guest=localStorage.getItem("vanilin-tv-guest")==="yes";
 let authState={step:"welcome",googleEmail:"",username:"",vanilinId:"",makeChannel:null,channelName:"",channelAvatar:"",profileAvatar:""};
-function saveAccount(){localStorage.setItem("vanilin-tv-account",JSON.stringify(account));guest=false;localStorage.removeItem("vanilin-tv-guest");document.body.classList.remove("guest-mode");updateAccountButton()}
+function saveAccount(){localStorage.setItem("vanilin-tv-account",JSON.stringify(account));if(account&&account.channel){channelData={...channelData,name:account.channel.name||channelData.name,avatar:account.channel.avatar||""};localStorage.setItem("vanilin-tv-channel",JSON.stringify(channelData));renderChannel()}guest=false;localStorage.removeItem("vanilin-tv-guest");document.body.classList.remove("guest-mode");updateAccountButton()}
 function updateAccountButton(){const b=document.querySelector("#accountButton");if(account){b.textContent=(account.username||"V").slice(0,1).toUpperCase();b.title=account.username+" · "+(account.vanilinId||"Без Vanilin ID")}else b.textContent=guest?"Г":"?"}
 function canOpenPage(name){if(guest)return ["home","explore"].includes(name);if(!account)return ["home","explore"].includes(name);if(["ai","create"].includes(name)&&!account.vanilinId)return false;return true}
 function openAuth(step="welcome"){authState.step=step;renderAuth();authModal.classList.add("show")}
