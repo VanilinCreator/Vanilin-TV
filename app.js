@@ -16,7 +16,7 @@ function renderVideoGrids(){
  document.querySelector("#exploreGrid").innerHTML=selected.map(card).join("")||empty;
 }
 renderVideoGrids();
-const pages=["home","explore","subscriptions","ai","create","history","saved","channel","settings","msg"];
+const pages=["home","explore","shorts","subscriptions","ai","create","history","saved","channel","settings","msg"];
 function showPage(name){if(!pages.includes(name))return;if(!canOpenPage(name)){openAuth("login-required");return;}document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelector("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
@@ -70,7 +70,7 @@ let guest=localStorage.getItem("vanilin-tv-guest")==="yes";
 let authState={step:"welcome",googleEmail:"",username:"",vanilinId:"",makeChannel:null,channelName:"",channelAvatar:"",profileAvatar:""};
 function saveAccount(){localStorage.setItem("vanilin-tv-account",JSON.stringify(account));if(account&&account.channel){channelData={...channelData,name:account.channel.name||channelData.name,avatar:account.channel.avatar||""};localStorage.setItem("vanilin-tv-channel",JSON.stringify(channelData));renderChannel()}guest=false;localStorage.removeItem("vanilin-tv-guest");document.body.classList.remove("guest-mode");updateAccountButton()}
 function updateAccountButton(){const b=document.querySelector("#accountButton");if(account){b.textContent=(account.username||"V").slice(0,1).toUpperCase();b.title=account.username+" · "+(account.vanilinId||"Без Vanilin ID")}else b.textContent=guest?"Г":"?"}
-function canOpenPage(name){if(guest)return ["home","explore"].includes(name);if(!account)return ["home","explore"].includes(name);if(["ai","create"].includes(name)&&!account.vanilinId)return false;return true}
+function canOpenPage(name){if(guest)return ["home","explore","shorts"].includes(name);if(!account)return ["home","explore","shorts"].includes(name);if(["ai","create"].includes(name)&&!account.vanilinId)return false;return true}
 function openAuth(step="welcome"){authState.step=step;renderAuth();authModal.classList.add("show")}
 function closeAuth(){authModal.classList.remove("show")}
 function progress(n){return '<div class="auth-progress">'+[1,2,3,4,5].map(i=>'<span class="'+(i<=n?'done':'')+'"></span>').join("")+'</div>'}
