@@ -30,3 +30,8 @@ These integrations are planned and are not active in this prototype.
 The frontend now includes a channel page (editable demo profile, video/subscriber/view counters) and settings sections for account, appearance, playback, notifications, privacy, and language. These preferences are stored locally in the browser for this prototype.
 
 The counters and profile are demo/local data. Real channel analytics, authentication, subscriptions, and server-synced settings require the backend integration.
+
+
+## Accounts and Vanilin MSG prototype
+
+The UI now includes a first-run welcome screen, guest viewing mode, a staged registration flow, optional Vanilin ID, channel/profile avatar steps, a channel creation choice, and a Vanilin MSG prototype with friend lists, request UI, text chat, and attachment selection. These are frontend-only demonstrations using browser local storage. Google OAuth, identity verification, real friend requests, cross-device messaging, media upload/delivery, and persistent user records are not connected. A backend and secure authentication service are required before production use.
